@@ -1,0 +1,25 @@
+from textblob import TextBlob
+import pandas as pd
+
+# Sample dataset
+reviews = [
+    "I absolutely love this product! Works perfectly.",
+    "Terrible experience, it broke after 2 days.",
+    "It’s okay, nothing special but not bad either."
+]
+
+data = {"Review": reviews, "Sentiment": []}
+
+for review in reviews:
+    polarity = TextBlob(review).sentiment.polarity
+    if polarity > 0:
+        sentiment = "Positive"
+    elif polarity < 0:
+        sentiment = "Negative"
+    else:
+        sentiment = "Neutral"
+    data["Sentiment"].append(sentiment)
+
+df = pd.DataFrame(data)
+print(df)
+df.to_csv("data/sentiment_output.csv", index=False)
